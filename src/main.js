@@ -225,13 +225,15 @@ function renderBuild(p) {
   // The chassis and the separated panels are already visible when the section pins.
   const chassisIn = 1;
 
-  // After the last panel is seated, the seated assembly fades out completely,
-  // and only then does the finished car (lights off) fade in. The two views
-  // never overlap while both are partly visible, so there is no double image.
-  const assemblyVisible = 1 - smooth(range(p, 0.59, 0.612));
-  const carIn = smooth(range(p, 0.617, 0.655));
-  // Headlights and nose strip switch on.
-  const lights = smooth(range(p, 0.71, 0.8));
+  // Once all four panels are seated, swap cleanly to the finished car (lights off)
+  // at p = 0.620 under the peak of a wide cyan energy flash. Because the switch is
+  // mutually exclusive, the car stays at full opacity on every frame with zero
+  // empty-stage gap and zero double-exposed ghosting.
+  const swapped = p >= 0.62;
+  const assemblyVisible = swapped ? 0 : 1;
+  const carIn = swapped ? 1 : 0;
+  // Headlights and nose strip switch on smoothly after a clear beat with lights off.
+  const lights = smooth(range(p, 0.68, 0.78));
   // Speed lines.
   const speed = smooth(range(p, 0.81, 0.92));
 
@@ -251,18 +253,22 @@ function renderBuild(p) {
     const a =
       smooth(range(p, panel.start + 0.01, panel.start + 0.04)) *
       (1 - smooth(range(p, panel.end + 0.03, panel.end + 0.07)));
-    label.style.opacity = String(a * (1 - smooth(range(p, 0.57, 0.585))));
+    label.style.opacity = String(a * (1 - smooth(range(p, 0.57, 0.6))));
   });
 
+  // Match the finished car's position to the seated assembly at the swap point,
+  // then ease smoothly back to centre.
+  const settle = 1 - smooth(range(p, 0.62, 0.72));
+  const alignTx = "translate(" + (-24 * settle * px) + "px, " + (8 * settle * px) + "px)";
+  layers.off.style.transform = alignTx;
+  layers.on.style.transform = alignTx;
   layers.off.style.opacity = String(carIn);
   layers.on.style.opacity = String(carIn * lights);
 
-  // A short cyan bloom pulses as the lights come on.
-  const pulse = Math.sin(Math.PI * range(p, 0.69, 0.82));
-  // A soft cyan glow covers the hand-off, so the short moment between the two
-  // views reads as a light flash rather than an empty stage.
-  const handoff = Math.sin(Math.PI * range(p, 0.585, 0.66));
-  bloom.style.opacity = String(Math.max(Math.max(0, pulse) * 0.9, Math.max(0, handoff) * 0.85));
+  // Soft cyan flash peaking right on the p = 0.62 swap, plus headlight bloom as lights ignite.
+  const handoff = Math.pow(Math.max(0, Math.sin(Math.PI * range(p, 0.59, 0.65))), 1.4);
+  const pulse = Math.max(0, Math.sin(Math.PI * range(p, 0.67, 0.81)));
+  bloom.style.opacity = String(Math.max(pulse * 0.9, handoff * 0.75));
 
   // Car motion: slight push forward and vibration once speed builds.
   const shake = speed * Math.sin(p * 420) * 1.2;
