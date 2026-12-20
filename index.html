@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APEX — Electric supercar, concept design study</title>
+    <meta
+      name="description"
+      content="APEX is a concept landing page for a fictional electric supercar brand, with a scroll-driven panel-by-panel assembly, headlights and speed lines."
+    />
+    <meta name="theme-color" content="#07090c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="APEX — Built for the horizon." />
+    <meta
+      property="og:description"
+      content="A concept landing page for a fictional electric supercar brand, with a scroll-driven panel-by-panel assembly."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="APEX — Built for the horizon." />
+    <meta name="twitter:image" content="./og.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="APEX, back to top">APEX</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#build">Assembly</a>
+        <a href="#performance">Performance</a>
+        <a href="#design">Design</a>
+      </nav>
+      <a class="header-cta" href="#contact">Reserve interest</a>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow" data-hero-in>APEX E1 · Electric hypercar concept</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line"><span data-hero-line>Built for</span></span>
+            <span class="line"><span data-hero-line><em>the horizon.</em></span></span>
+          </h1>
+          <p class="hero-lead" data-hero-in>
+            A graphite electric supercar with a low, sculpted nose, cyan light signature
+            and a cabin shaped around the driver.
+          </p>
+          <div class="hero-actions" data-hero-in>
+            <a class="btn btn-primary" href="#build">Watch it come together</a>
+            <a class="btn btn-ghost" href="#performance">Performance</a>
+          </div>
+        </div>
+
+        <figure class="hero-car" data-hero-car>
+          <img
+            src="./src/assets/car-on.webp"
+            alt="APEX graphite electric supercar, three-quarter front view, with headlights and a cyan light strip across the nose switched on."
+            width="1280"
+            height="610"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+
+        <a class="scroll-cue" href="#build" data-hero-in>
+          <span>Scroll to assemble</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <!-- Build: assembly, headlights, speed -->
+      <section class="build" id="build" aria-labelledby="build-title">
+        <div class="build-stage">
+          <div class="build-head">
+            <p class="eyebrow">Assembly</p>
+            <h2 id="build-title">Panel by <em>panel.</em></h2>
+          </div>
+
+          <div class="car-stage" data-car-stage aria-hidden="true">
+            <canvas class="speed-canvas speed-back" data-speed="back"></canvas>
+            <div class="car" data-car>
+              <img class="layer" data-layer="chassis" src="./src/assets/chassis.webp" alt="" width="1280" height="610" decoding="async" />
+              <img class="layer" data-layer="nose" src="./src/assets/nose.webp" alt="" width="1280" height="610" decoding="async" />
+              <img class="layer" data-layer="hood" src="./src/assets/hood.webp" alt="" width="1280" height="610" decoding="async" />
+              <img class="layer" data-layer="door" src="./src/assets/door.webp" alt="" width="1280" height="610" decoding="async" />
+              <img class="layer" data-layer="wing" src="./src/assets/wing.webp" alt="" width="1280" height="610" decoding="async" />
+              <img class="layer layer-off" data-layer="off" src="./src/assets/car-off.webp" alt="" width="1280" height="610" decoding="async" />
+              <img class="layer layer-on" data-layer="on" src="./src/assets/car-on.webp" alt="" width="1280" height="610" decoding="async" />
+              <div class="bloom" data-bloom></div>
+            </div>
+            <div class="wipe" data-wipe></div>
+            <canvas class="speed-canvas speed-front" data-speed="front"></canvas>
+
+            <ul class="panel-labels">
+              <li class="panel-label" data-panel-label="hood"><span>01</span> Hood</li>
+              <li class="panel-label" data-panel-label="nose"><span>02</span> Front clip</li>
+              <li class="panel-label" data-panel-label="door"><span>03</span> Door panel</li>
+              <li class="panel-label" data-panel-label="wing"><span>04</span> Rear wing</li>
+            </ul>
+          </div>
+
+          <div class="build-foot" aria-hidden="true">
+            <ol class="steps">
+              <li data-step="0" class="is-active">Chassis</li>
+              <li data-step="1">Panels</li>
+              <li data-step="2">Lights</li>
+              <li data-step="3">Speed</li>
+            </ol>
+            <p class="build-caption" data-caption>Scroll to fit the panels</p>
+          </div>
+
+          <p class="visually-hidden">
+            The APEX is shown first as a bare chassis with the cabin and wheels exposed.
+            The hood, front clip, door panel and rear wing then move into place one at a
+            time. The finished car appears with its lights off, the headlights and the cyan
+            nose strip switch on, and speed lines sweep past as the car accelerates.
+          </p>
+        </div>
+      </section>
+
+      <!-- Performance -->
+      <section class="performance" id="performance" aria-labelledby="performance-title">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Performance</p>
+          <h2 id="performance-title">Instant, <em>silent,</em> relentless.</h2>
+          <p class="section-lead">
+            An electric powertrain concept built around a low centre of gravity, wide
+            contact patches and aerodynamics that work with the body.
+          </p>
+        </div>
+        <dl class="spec-grid">
+          <div class="spec" data-reveal>
+            <dt><span class="spec-num">01</span> Powertrain</dt>
+            <dd class="spec-value">Electric</dd>
+            <dd class="spec-text">A fully electric drivetrain concept, with the battery packaged low in the floor for balance.</dd>
+          </div>
+          <div class="spec" data-reveal>
+            <dt><span class="spec-num">02</span> Response</dt>
+            <dd class="spec-value">Instant <small>torque</small></dd>
+            <dd class="spec-text">Electric motors deliver their pull from the first moment, with no gears to wait for.</dd>
+          </div>
+          <div class="spec" data-reveal>
+            <dt><span class="spec-num">03</span> Stance</dt>
+            <dd class="spec-value">Low <small>&amp; wide</small></dd>
+            <dd class="spec-text">A low nose, wide haunches and large multi-spoke wheels set the car close to the road.</dd>
+          </div>
+          <div class="spec" data-reveal>
+            <dt><span class="spec-num">04</span> Light signature</dt>
+            <dd class="spec-value">Cyan <small>strip</small></dd>
+            <dd class="spec-text">A continuous cyan line runs across the nose between the slim headlights.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Design / aero -->
+      <section class="design" id="design" aria-labelledby="design-title">
+        <div class="design-copy">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Design &amp; aero</p>
+            <h2 id="design-title">Shaped by <em>air.</em></h2>
+          </div>
+          <ol class="design-list">
+            <li data-reveal>
+              <span class="design-num">01</span>
+              <div>
+                <h3>Sculpted nose</h3>
+                <p>Deep channels and mesh intakes in the front clip feed air around and through the body.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="design-num">02</span>
+              <div>
+                <h3>Side intakes</h3>
+                <p>Large sculpted openings behind the doors carve the flanks and guide airflow along the sides.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="design-num">03</span>
+              <div>
+                <h3>Rear wing</h3>
+                <p>A slim wing sits above the tail, balancing the low, sharp nose at speed.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="design-num">04</span>
+              <div>
+                <h3>Driver-focused cabin</h3>
+                <p>A single sculpted bucket seat and a low glasshouse keep the driver at the centre of the car.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <figure class="design-media" data-design-media>
+          <img
+            src="./src/assets/exploded.webp"
+            alt="Exploded view of the APEX: the hood, front clip, door panel and rear wing float apart from the chassis, revealing the cabin and cyan light strips."
+            width="1280"
+            height="610"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Exploded view · body panels</figcaption>
+        </figure>
+      </section>
+
+      <!-- Statement -->
+      <section class="statement" aria-label="Brand statement">
+        <p class="statement-text" data-words>Every panel has a purpose. Every line points forward.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-logo">APEX</p>
+          <p class="footer-tag">Built for the horizon.</p>
+        </div>
+        <form class="notify" data-notify novalidate>
+          <label for="email">Register your interest in APEX</label>
+          <div class="notify-row">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-describedby="notify-status"
+              required
+            />
+            <button class="btn btn-primary" type="submit">Notify me</button>
+          </div>
+          <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="footer-bottom">
+        <p>APEX is a fictional concept brand. Design study by Adeniran Abdullahi.</p>
+        <p class="footer-links">
+          <a href="https://github.com/Crypto001-ai" rel="noopener">GitHub</a>
+          <a href="https://x.com/TechAbdullahi" rel="noopener">X</a>
+          <a href="#top">Back to top</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
