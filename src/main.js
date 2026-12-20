@@ -111,17 +111,16 @@ document.querySelectorAll("[data-panel-label]").forEach((el) => (panelLabels[el.
 const steps = [...document.querySelectorAll("[data-step]")];
 const caption = document.querySelector("[data-caption]");
 const bloom = document.querySelector("[data-bloom]");
-const wipe = document.querySelector("[data-wipe]");
 const canvasBack = document.querySelector('[data-speed="back"]');
 const canvasFront = document.querySelector('[data-speed="front"]');
 
-// Where each panel starts, as an offset in source pixels (the stage image is
-// 1280 wide) and a small rotation, before it flies into its exploded position.
+// Each panel starts widely separated around the chassis and travels inward
+// one at a time to seat onto the body before the finished render blends in.
 const PANELS = [
-  { key: "hood", dx: -70, dy: -70, rot: -5, start: 0.06, end: 0.2 },
-  { key: "nose", dx: -80, dy: 40, rot: 2, start: 0.18, end: 0.32 },
-  { key: "door", dx: 90, dy: 35, rot: 3, start: 0.3, end: 0.44 },
-  { key: "wing", dx: 50, dy: -70, rot: -3, start: 0.42, end: 0.54 },
+  { key: "hood", startX: -145, startY: -130, startRot: 9, endX: 44, endY: 56, endRot: -5, start: 0.04, end: 0.17 },
+  { key: "nose", startX: -180, startY: 52, startRot: -5, endX: 42, endY: -16, endRot: 1, start: 0.18, end: 0.31 },
+  { key: "door", startX: 200, startY: 64, startRot: -6, endX: -66, endY: -24, endRot: 2, start: 0.32, end: 0.45 },
+  { key: "wing", startX: 120, startY: -115, startRot: 7, endX: -14, endY: 26, endRot: -1.5, start: 0.46, end: 0.57 },
 ];
 
 // Label anchors in source pixels (1280 x 610), placed near each panel.
@@ -226,18 +225,21 @@ function renderBuild(p) {
   // The chassis and the separated panels are already visible when the section pins.
   const chassisIn = 1;
 
-  // The exploded assembly is revealed from left to right by a cyan light wipe,
-  // which becomes the finished car, lights off.
-  const toCar = smooth(range(p, 0.6, 0.69));
+  // Smooth wide left-to-right crossfade from the seated panels to the finished car (lights off).
+  const toCar = smooth(range(p, 0.59, 0.7));
   // Headlights and nose strip switch on.
-  const lights = smooth(range(p, 0.71, 0.79));
+  const lights = smooth(range(p, 0.71, 0.8));
   // Speed lines.
-  const speed = smooth(range(p, 0.81, 0.91));
+  const speed = smooth(range(p, 0.81, 0.92));
 
-  const edge = -8 + toCar * 116; // percent across the stage
-  const soft = 7;
+  const soft = 26;
+  const edge = -soft / 2 + toCar * (100 + soft * 1.5);
   const maskExploded =
-    toCar <= 0 ? "" : "linear-gradient(90deg, transparent " + (edge - soft) + "%, #000 " + edge + "%)";
+    toCar <= 0
+      ? ""
+      : toCar >= 1
+        ? "linear-gradient(90deg, transparent 0%, transparent 100%)"
+        : "linear-gradient(90deg, transparent " + (edge - soft) + "%, #000 " + edge + "%)";
   const maskCar =
     toCar <= 0
       ? "linear-gradient(90deg, transparent 0%, transparent 100%)"
@@ -245,27 +247,27 @@ function renderBuild(p) {
         ? ""
         : "linear-gradient(90deg, #000 " + (edge - soft) + "%, transparent " + edge + "%)";
 
-  layers.chassis.style.opacity = "1";
+  layers.chassis.style.opacity = toCar >= 1 ? "0" : "1";
   layers.chassis.style.maskImage = maskExploded;
   layers.chassis.style.webkitMaskImage = maskExploded;
 
   PANELS.forEach((panel) => {
     const t = easeOut(range(p, panel.start, panel.end));
     const el = layers[panel.key];
-    const dx = panel.dx * (1 - t) * px;
-    const dy = panel.dy * (1 - t) * px;
-    const rot = panel.rot * (1 - t);
-    el.style.opacity = "1";
+    const dx = (panel.startX + (panel.endX - panel.startX) * t) * px;
+    const dy = (panel.startY + (panel.endY - panel.startY) * t) * px;
+    const rot = panel.startRot + (panel.endRot - panel.startRot) * t;
+    el.style.opacity = toCar >= 1 ? "0" : "1";
     el.style.transform = "translate(" + dx + "px, " + dy + "px) rotate(" + rot + "deg)";
     el.style.maskImage = maskExploded;
     el.style.webkitMaskImage = maskExploded;
 
-    // Label shows while the panel flies in and shortly after it lands.
+    // Label shows while the panel flies in and briefly as it locks into place.
     const label = panelLabels[panel.key];
     const a =
-      smooth(range(p, panel.start + 0.02, panel.start + 0.06)) *
-      (1 - smooth(range(p, panel.end + 0.05, panel.end + 0.09)));
-    label.style.opacity = String(a * (1 - smooth(range(p, 0.58, 0.62))));
+      smooth(range(p, panel.start + 0.01, panel.start + 0.04)) *
+      (1 - smooth(range(p, panel.end + 0.03, panel.end + 0.07)));
+    label.style.opacity = String(a * (1 - smooth(range(p, 0.57, 0.61))));
   });
 
   layers.off.style.maskImage = maskCar;
@@ -273,11 +275,7 @@ function renderBuild(p) {
   layers.on.style.maskImage = maskCar;
   layers.on.style.webkitMaskImage = maskCar;
 
-  const wiping = toCar > 0 && toCar < 1;
-  wipe.style.opacity = wiping ? String(Math.sin(Math.PI * toCar) * 0.9 + 0.1) : "0";
-  wipe.style.left = "calc(" + (edge - soft / 2) + "% - 1px)";
-
-  layers.off.style.opacity = "1";
+  layers.off.style.opacity = toCar <= 0 ? "0" : "1";
   layers.on.style.opacity = String(toCar * lights);
 
   // A short cyan bloom pulses as the lights come on.
