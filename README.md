@@ -30,7 +30,7 @@ It is a single-page site written in plain HTML, CSS and JavaScript. Vite handles
   - a four-step indicator (Chassis, Panels, Lights, Speed) and a short caption follow the progress.
   Everything is driven by scroll progress, so the sequence plays backwards cleanly when you scroll up, and there is no empty black gap between stages.
 - **Performance:** four concept entries for the powertrain, response, stance and light signature, describing what the renders show.
-- **Design and aero:** the exploded view beside four design notes: sculpted nose, side intakes, rear wing and driver-focused cabin.
+- **Design and aero:** the assembled car with its lights on beside four design notes: sculpted nose, side intakes, rear wing and driver-focused cabin.
 - **Scroll-revealed statement:** the words of "Every panel has a purpose. Every line points forward." brighten and rise into place with the scroll.
 - **Interest form:** client-side email validation with a live status message. Nothing is sent or stored.
 - **Navigation:** a fixed header that hides when scrolling down and returns when scrolling up or when it receives keyboard focus. In-page links scroll smoothly. A thin cyan progress bar at the top of the page tracks how far you have scrolled.

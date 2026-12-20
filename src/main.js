@@ -225,31 +225,17 @@ function renderBuild(p) {
   // The chassis and the separated panels are already visible when the section pins.
   const chassisIn = 1;
 
-  // Smooth wide left-to-right crossfade from the seated panels to the finished car (lights off).
-  const toCar = smooth(range(p, 0.59, 0.7));
+  // After the last panel is seated, the seated assembly fades out completely,
+  // and only then does the finished car (lights off) fade in. The two views
+  // never overlap while both are partly visible, so there is no double image.
+  const assemblyVisible = 1 - smooth(range(p, 0.59, 0.612));
+  const carIn = smooth(range(p, 0.617, 0.655));
   // Headlights and nose strip switch on.
   const lights = smooth(range(p, 0.71, 0.8));
   // Speed lines.
   const speed = smooth(range(p, 0.81, 0.92));
 
-  const soft = 26;
-  const edge = -soft / 2 + toCar * (100 + soft * 1.5);
-  const maskExploded =
-    toCar <= 0
-      ? ""
-      : toCar >= 1
-        ? "linear-gradient(90deg, transparent 0%, transparent 100%)"
-        : "linear-gradient(90deg, transparent " + (edge - soft) + "%, #000 " + edge + "%)";
-  const maskCar =
-    toCar <= 0
-      ? "linear-gradient(90deg, transparent 0%, transparent 100%)"
-      : toCar >= 1
-        ? ""
-        : "linear-gradient(90deg, #000 " + (edge - soft) + "%, transparent " + edge + "%)";
-
-  layers.chassis.style.opacity = toCar >= 1 ? "0" : "1";
-  layers.chassis.style.maskImage = maskExploded;
-  layers.chassis.style.webkitMaskImage = maskExploded;
+  layers.chassis.style.opacity = String(assemblyVisible);
 
   PANELS.forEach((panel) => {
     const t = easeOut(range(p, panel.start, panel.end));
@@ -257,30 +243,26 @@ function renderBuild(p) {
     const dx = (panel.startX + (panel.endX - panel.startX) * t) * px;
     const dy = (panel.startY + (panel.endY - panel.startY) * t) * px;
     const rot = panel.startRot + (panel.endRot - panel.startRot) * t;
-    el.style.opacity = toCar >= 1 ? "0" : "1";
+    el.style.opacity = String(assemblyVisible);
     el.style.transform = "translate(" + dx + "px, " + dy + "px) rotate(" + rot + "deg)";
-    el.style.maskImage = maskExploded;
-    el.style.webkitMaskImage = maskExploded;
 
     // Label shows while the panel flies in and briefly as it locks into place.
     const label = panelLabels[panel.key];
     const a =
       smooth(range(p, panel.start + 0.01, panel.start + 0.04)) *
       (1 - smooth(range(p, panel.end + 0.03, panel.end + 0.07)));
-    label.style.opacity = String(a * (1 - smooth(range(p, 0.57, 0.61))));
+    label.style.opacity = String(a * (1 - smooth(range(p, 0.57, 0.585))));
   });
 
-  layers.off.style.maskImage = maskCar;
-  layers.off.style.webkitMaskImage = maskCar;
-  layers.on.style.maskImage = maskCar;
-  layers.on.style.webkitMaskImage = maskCar;
-
-  layers.off.style.opacity = toCar <= 0 ? "0" : "1";
-  layers.on.style.opacity = String(toCar * lights);
+  layers.off.style.opacity = String(carIn);
+  layers.on.style.opacity = String(carIn * lights);
 
   // A short cyan bloom pulses as the lights come on.
   const pulse = Math.sin(Math.PI * range(p, 0.69, 0.82));
-  bloom.style.opacity = String(Math.max(0, pulse) * 0.9);
+  // A soft cyan glow covers the hand-off, so the short moment between the two
+  // views reads as a light flash rather than an empty stage.
+  const handoff = Math.sin(Math.PI * range(p, 0.585, 0.66));
+  bloom.style.opacity = String(Math.max(Math.max(0, pulse) * 0.9, Math.max(0, handoff) * 0.85));
 
   // Car motion: slight push forward and vibration once speed builds.
   const shake = speed * Math.sin(p * 420) * 1.2;
